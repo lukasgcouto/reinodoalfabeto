@@ -3,6 +3,7 @@ import { OFFER } from "@/lib/offer";
 import { CloudShape } from "./Decor";
 import { ProductMockup } from "./ProductMockup";
 import { CtaButton } from "./CtaButton";
+import { Garden } from "./Garden";
 
 const benefits = [
   { icon: Zap, label: "Acesso imediato em PDF" },
@@ -30,7 +31,7 @@ export function Hero() {
           <span className="ref-letter ref-letter-b" aria-hidden>B</span>
           <span className="ref-letter ref-letter-c" aria-hidden>C</span>
           <ProductMockup />
-          <div className="ref-ground" aria-hidden />
+          <div className="ref-ground" aria-hidden><Garden /></div>
         </div>
 
         <div className="ref-action">

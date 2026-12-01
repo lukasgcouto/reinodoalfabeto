@@ -550,23 +550,26 @@
 
 .ref-ground {
   left: -60%; right: -60%; bottom: -0.6em; height: 46%;
-  background:
-    radial-gradient(ellipse 10% 22% at 34% 64%, var(--leaf) 60%, transparent 62%),
-    radial-gradient(ellipse 8% 18% at 39% 70%, var(--grass) 60%, transparent 62%),
-    radial-gradient(ellipse 10% 22% at 66% 64%, var(--leaf) 60%, transparent 62%),
-    radial-gradient(ellipse 8% 18% at 61% 70%, var(--grass) 60%, transparent 62%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, var(--on-color) 70%, transparent 71%),
-    radial-gradient(ellipse 34% 62% at 30% 100%, var(--grass) 60%, transparent 61%),
-    radial-gradient(ellipse 34% 62% at 70% 100%, var(--grass) 60%, transparent 61%),
-    radial-gradient(ellipse 30% 80% at 18% 100%, var(--leaf) 60%, transparent 61%),
-    radial-gradient(ellipse 30% 80% at 82% 100%, var(--leaf) 60%, transparent 61%);
+  background: none;
+  pointer-events: none;
 }
-.ref-ground::before, .ref-ground::after {
-  content: "✿"; position: absolute; bottom: 32%; font-size: 1.2em; color: var(--cherry); text-shadow: 1.6em 0.5em 0 var(--sun), 3.2em 0.1em 0 var(--on-color);
+.ref-ground {
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
-.ref-ground::before { left: 36%; }
-.ref-ground::after { right: 36%; color: var(--sun); text-shadow: -1.6em 0.5em 0 var(--cherry), -3.2em 0.1em 0 var(--on-color); }
-.ref-ground { -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+.ref-garden { display: block; width: 100%; height: 100%; }
+.ref-garden-distant { fill: color-mix(in oklab, var(--grass) 65%, var(--on-color)); }
+.ref-garden-light { fill: var(--grass); }
+.ref-garden-middle { fill: color-mix(in oklab, var(--grass) 55%, var(--leaf)); }
+.ref-garden-front { fill: var(--leaf); }
+.ref-garden-shrub { fill: color-mix(in oklab, var(--leaf) 85%, var(--leaf-deep)); }
+.ref-garden-grass { stroke: color-mix(in oklab, var(--grass) 70%, var(--leaf-deep)); stroke-width: 2.5; }
+.ref-garden-stem { fill: var(--leaf-deep); stroke: var(--leaf-deep); stroke-width: 1.5; }
+.ref-garden-flower-red { fill: var(--cherry); }
+.ref-garden-flower-yellow, .ref-garden-flower-center { fill: var(--sun); }
+.ref-garden-flower-white, .ref-garden-fade { fill: var(--on-color); }
 
 /* Desktop first screen (≥1024px): two-column grid. Mobile rules above stay untouched. */
 @media (min-width: 1024px) {
