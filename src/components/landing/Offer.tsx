@@ -27,7 +27,7 @@ export function Offer() {
             width={600}
             height={600}
             loading="lazy" decoding="async"
-            className="mx-auto h-auto w-28 drop-shadow-lg md:w-48"
+            className="mx-auto h-auto w-36 drop-shadow-lg md:w-48"
           />
           <h2 id="oferta" className="mt-4 scroll-mt-4 text-4xl font-extrabold leading-tight text-royal-deep md:mt-6 md:text-5xl">
             Tudo o que você recebe hoje
