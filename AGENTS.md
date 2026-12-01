@@ -37,3 +37,4 @@ use the editor.
 - Pre-offer CTAs explicitly use the shared button's offer destination and the sticky bar links to #oferta; purchase CTAs retain the centralized checkout URL so changing it cannot redirect discovery buttons externally.
 
 - The first screen (`Hero.tsx` + `HeroPromoBar`) faithfully reproduces the user's reference composition; its styles are scoped under `.ref-hero`/`.hero-promo` in `src/styles.css` so other sections stay unchanged.
+- Keep the Hero description as one SSR-rendered paragraph; responsive `display: contents` and grid placement preserve its positions without duplicate accessible content or viewport-dependent rendering.

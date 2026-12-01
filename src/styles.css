@@ -609,8 +609,8 @@
 .ref-format { color: var(--royal-deep); }
 .ref-eyebrow { display: block; width: fit-content; max-width: 100%; }
 }
-@media (max-width: 1023px) { .product-scene { height: 15em; } .ref-action > a { height: auto; min-height: 0; padding-block: 0.75em; } }
-@media (max-width: 359px) { .ref-action > a { font-size: 0.95rem; } .ref-action { gap: 0.45em; } }
+@media (max-width: 1023px) { .product-scene { height: 15em; } .ref-action-controls > a { height: auto; min-height: 0; padding-block: 0.75em; } }
+@media (max-width: 359px) { .ref-action-controls > a { font-size: 0.95rem; } .ref-action { gap: 0.45em; } }
 
 
 
@@ -669,20 +669,24 @@
 
 
 
-.ref-description-desk { display: none; }
+.ref-action-controls { display: contents; }
 
 @media (min-width: 1024px) {
   .ref-inner {
     grid-template-areas: "title stage" "desc stage" "action stage";
     grid-template-rows: auto auto 1fr;
   }
-  .ref-description.ref-description-desk { display: block; grid-area: desc; margin-top: 0.8em; }
-  .ref-description.ref-description-mobile { display: none; }
+  .ref-action { display: contents; }
+  .ref-action-controls {
+    position: relative; z-index: 2; display: flex; flex-direction: column;
+    grid-area: action; align-items: flex-start; padding: 1.4em 0 1.5em; gap: 0.9em;
+  }
+  .ref-description { display: block; grid-area: desc; margin-top: 0.8em; }
 }
 
 
 @media (min-width: 1024px) {
-  .ref-description.ref-description-desk { font-size: 1.15em; }
+  .ref-description { font-size: 1.15em; }
 }
 
 .ref-underline {

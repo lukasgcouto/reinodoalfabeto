@@ -25,11 +25,6 @@ export function Hero() {
 <span className="ref-line-4"><img src="/cronometro.webp" alt="" width={128} height={124} className="ref-icone-titulo" aria-hidden /><span className="ref-line-4-text">{"em "}<span className="ref-red">{`${OFFER.minutesPerDay} Minutos`}</span>{" Por Dia"}</span></span>        
         </h1>
 
-        <p className="ref-description ref-description-desk">
-          {"O "}<strong>Alfabetização Sem Segredo</strong>
-          {` é um método estruturado em PDF com mais de ${OFFER.activityCount} atividades progressivas e ilustrações de alta qualidade. Você imprime, senta com a criança e aplica sem improviso, sem telas e sem estresse.`}
-        </p>
-
         <div className="ref-stage">
           <span className="ref-letter ref-letter-a" aria-hidden>A</span>
           <span className="ref-letter ref-letter-b" aria-hidden>B</span>
@@ -39,13 +34,15 @@ export function Hero() {
         </div>
 
         <div className="ref-action">
+          <div className="ref-action-controls">
           <CtaButton destination="offer" className="w-full sm:w-auto">Quero destravar a leitura agora</CtaButton>
           <ul className="ref-benefits">
             {benefits.map(({ icon: Icon, label }) => (
               <li key={label}><Icon aria-hidden /><span>{label}</span></li>
             ))}
           </ul>
-          <p className="ref-description ref-description-mobile">
+          </div>
+          <p className="ref-description">
             {"O "}<strong>Alfabetização Sem Segredo</strong>
             {` é um método estruturado em PDF com mais de ${OFFER.activityCount} atividades progressivas e ilustrações de alta qualidade. Você imprime, senta com a criança e aplica sem improviso, sem telas e sem estresse.`}
           </p>
