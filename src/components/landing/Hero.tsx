@@ -20,7 +20,7 @@ export function Hero() {
       <CloudShape className="ref-cloud ref-cloud-4" />
       <div className="ref-inner">
         <h1 className="ref-title">
-          <span className="ref-line-1">{"O Passo a Passo em "}<span className="ref-red ref-underline">{`${OFFER.levelCount} Níveis`}</span></span>
+          <span className="ref-line-1">{"Descubra os "}<span className="ref-red ref-underline">{`${OFFER.levelCount} Níveis`}</span></span>
           <span className="ref-line-2">{"Para Seu Filho Sair do"}</span>
           <span className="ref-line-3"><span className="ref-pill">{"Zero à Leitura de Frases"}</span></span>
 <span className="ref-line-4"><img src="/cronometro.webp" alt="" width={128} height={124} className="ref-icone-titulo" aria-hidden /><span className="ref-line-4-text">{"em "}<span className="ref-red">{`${OFFER.minutesPerDay} Minutos`}</span>{" Por Dia"}</span></span>        
