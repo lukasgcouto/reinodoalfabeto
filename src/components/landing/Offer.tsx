@@ -15,7 +15,7 @@ const items = [
 
 export function Offer() {
   return (
-    <section id="oferta" className="relative scroll-mt-6 overflow-hidden bg-sky px-4 pb-16 pt-12 md:pb-20">
+    <section className="relative overflow-hidden bg-sky px-4 pb-16 pt-8 md:pt-12 md:pb-20">
       <CloudShape className="absolute -left-12 top-10 w-48 opacity-80" />
       <CloudShape className="absolute -right-10 top-1/3 w-56 opacity-70" />
 
@@ -27,9 +27,9 @@ export function Offer() {
             width={600}
             height={600}
             loading="lazy" decoding="async"
-            className="mx-auto h-auto w-48 drop-shadow-lg"
+            className="mx-auto h-auto w-28 drop-shadow-lg md:w-48"
           />
-          <h2 className="mt-6 text-4xl font-extrabold leading-tight text-royal-deep md:text-5xl">
+          <h2 id="oferta" className="mt-4 scroll-mt-4 text-4xl font-extrabold leading-tight text-royal-deep md:mt-6 md:text-5xl">
             Tudo o que você recebe hoje
           </h2>
         </div>
