@@ -1,5 +1,5 @@
 import { BookOpen, CheckCircle2, Gift } from "lucide-react";
-import { OFFER, centsPerActivity, discountPercent, formatBRL } from "@/lib/offer";
+import { OFFER, discountPercent, formatBRL } from "@/lib/offer";
 import { CtaButton, TrustLine } from "./CtaButton";
 import { CloudShape, Hills } from "./Decor";
 import { media } from "./media";
@@ -14,7 +14,6 @@ const items = [
 ];
 
 export function Offer() {
-  const perActivity = Math.ceil(centsPerActivity());
   return (
     <section id="oferta" className="relative scroll-mt-6 overflow-hidden bg-sky px-4 pb-16 pt-12 md:pb-20">
       <CloudShape className="absolute -left-12 top-10 w-48 opacity-80" />
@@ -70,19 +69,6 @@ export function Offer() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-3xl bg-muted p-5 text-center">
-            <p className="font-display text-xl font-extrabold text-royal-deep">
-              Quanto vale ver seu filho lendo com leveza?
-            </p>
-            <p className="mt-2 text-ink">
-              Uma aula particular de reforço pode custar facilmente mais do que isso por semana. Apostilas
-              impressas, jogos e materiais soltos vão somando, e muitas vezes não seguem uma sequência.
-            </p>
-            <p className="mt-2 font-semibold text-ink">
-              Mas hoje você não vai pagar nem os {formatBRL(OFFER.originalPriceCents)} do valor normal.
-            </p>
-          </div>
-
           <div className="mt-8 text-center">
             <span className="inline-block -rotate-3 rounded-full bg-cherry px-4 py-1 font-display text-sm font-extrabold uppercase text-on-color shadow-[0_4px_0_0_var(--cherry-deep)]">
               {discountPercent()}% de desconto hoje
@@ -93,10 +79,6 @@ export function Offer() {
             <p className="font-display text-lg font-bold text-ink">por apenas</p>
             <p className="text-toy text-7xl leading-none md:text-8xl">{formatBRL(OFFER.priceCents)}</p>
             <p className="mt-2 font-display text-lg font-bold text-ink">à vista</p>
-            <p className="mx-auto mt-4 max-w-md rounded-2xl bg-sun px-4 py-2 font-bold text-ink">
-              Isso dá menos de {perActivity} centavos por atividade. Menos do que um chiclete, para ter um caminho
-              completo de alfabetização nas suas mãos, para sempre.
-            </p>
           </div>
 
           <div className="mt-8 flex flex-col items-center gap-4">
