@@ -57,7 +57,18 @@ export function Offer() {
             </h3>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               {OFFER.bonuses.map((bonus, i) => (
-                <article key={bonus.title} className="min-w-0">
+                <article key={bonus.title} className="min-w-0 text-center">
+                  <div className="mx-auto mb-4 aspect-[440/619] w-40 md:w-44">
+                    <img
+                      src={bonus.image}
+                      alt={bonus.imageAlt}
+                      width={bonus.imageWidth}
+                      height={bonus.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain drop-shadow-lg"
+                    />
+                  </div>
                   <p className="font-display font-extrabold text-cherry">Bônus {i + 1}</p>
                   <h4 className="mt-1 text-xl font-extrabold leading-tight text-royal-deep">{bonus.title}</h4>
                   <p className="mt-3 leading-relaxed text-ink">{bonus.description}</p>
