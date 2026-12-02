@@ -84,13 +84,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "preload",
-        as: "image",
-        href: "/mockup.webp",
-        type: "image/webp",
-        fetchPriority: "high",
-      },
+   {
+  rel: "preload",
+  as: "image",
+  href: "/mockup.webp",
+  imageSrcSet: "/mockup-640.webp 640w, /mockup-900.webp 900w, /mockup.webp 1146w",
+  imageSizes: "(min-width: 640px) 546px, 86vw",
+  type: "image/webp",
+  fetchPriority: "high",
+},
       {
         rel: "stylesheet",
         href: appCss,
