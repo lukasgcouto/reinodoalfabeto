@@ -4,11 +4,12 @@ import { CtaButton, TrustLine } from "./CtaButton";
 import { CloudShape, Hills } from "./Decor";
 import { media } from "./media";
 
+// "short" = versão curta usada só em celular/tablet (abaixo de lg); "full" = texto original (desktop).
 const items = [
   { short: `+${OFFER.activityCount} atividades de alfabetização`, full: `+${OFFER.activityCount} atividades de alfabetização cuidadosamente selecionadas` },
-  { short: "Organizado por níveis, do zero à leitura de frases", full: "Organização por níveis de evolução, do zero até a leitura de palavras e frases" },
+  { short: "Níveis do zero à leitura de frases", full: "Organização por níveis de evolução, do zero até a leitura de palavras e frases" },
   { short: "Design limpo e convidativo", full: "Design limpo, de alta qualidade estética e convidativo" },
-  { short: "Pronto para imprimir, quantas vezes quiser", full: "Pronto para imprimir: use em casa ou na sala de aula, quantas vezes quiser" },
+  { short: "Imprima quantas vezes quiser", full: "Pronto para imprimir: use em casa ou na sala de aula, quantas vezes quiser" },
   { short: "Acesso vitalício", full: "Acesso vitalício: o material é seu para sempre" },
   { short: "Acesso imediato por e-mail e WhatsApp", full: "Acesso imediato, enviado para o seu e-mail e WhatsApp" },
 ];
@@ -18,8 +19,11 @@ const bonusShort = ["Como conduzir os 15 minutos diários sem brigas.", "Reforç
 function PurchaseBlock({ className }: { className: string }) {
   return (
     <div className={className}>
-      <CtaButton className="w-full">Garantir meu acesso por {formatBRL(OFFER.priceCents)}</CtaButton>
-      <TrustLine />
+      <CtaButton className="min-h-12 w-full px-4 py-2 text-[1.17rem] lg:min-h-16 lg:px-8 lg:py-4 lg:text-xl [&_svg]:size-5 lg:[&_svg]:size-6">
+        <span className="lg:hidden">Garantir meu acesso</span>
+        <span className="hidden lg:inline">Garantir meu acesso por {formatBRL(OFFER.priceCents)}</span>
+      </CtaButton>
+      <TrustLine className="text-xs lg:text-sm" />
     </div>
   );
 }
@@ -45,17 +49,23 @@ export function Offer() {
           </h2>
         </div>
 
-        <div id="oferta" className="mt-8 flex scroll-mt-2 flex-col rounded-[2.5rem] border-[6px] border-royal bg-card p-4 shadow-toy md:p-6 lg:block lg:scroll-mt-[108px] lg:p-10">
-          <div className="order-1 flex items-center gap-3 rounded-2xl bg-muted p-3 lg:p-4">
-            <BookOpen className="size-8 shrink-0 text-royal" />
-            <p className="font-display text-lg font-extrabold text-royal-deep md:text-xl">
+        {/*
+          Celular/tablet (< lg): o cartão vira coluna e a ordem visual é
+          material (1) → preço (2) → lista (3) → botão (4) → bônus (5) → botão (6).
+          Desktop (>= lg): o cartão volta a ser "block" e vale a ordem original do JSX.
+        */}
+        <div id="oferta" className="mt-8 flex scroll-mt-2 flex-col rounded-[2.5rem] border-[6px] border-royal bg-card p-3 shadow-toy md:p-6 lg:block lg:scroll-mt-[108px] lg:p-10">
+          <div className="order-1 flex items-center gap-2 rounded-2xl bg-muted p-2.5 lg:gap-3 lg:p-4">
+            <BookOpen className="size-5 shrink-0 text-royal lg:size-8" />
+            <p className="font-display text-sm font-extrabold text-royal-deep md:text-lg lg:text-xl">
               Material Completo Digital em PDF: Alfabetização Sem Segredo
             </p>
           </div>
-          <ul className="order-4 mt-4 space-y-2 lg:mt-6 lg:space-y-3">
+
+          <ul className="order-3 mt-3 space-y-1.5 lg:mt-6 lg:space-y-3">
             {items.map((t) => (
-              <li key={t.full} className="flex gap-3 text-lg text-ink">
-                <CheckCircle2 className="mt-0.5 size-6 shrink-0 fill-leaf text-on-color" />
+              <li key={t.full} className="flex gap-2 text-sm text-ink md:text-base lg:gap-3 lg:text-lg">
+                <CheckCircle2 className="size-5 shrink-0 fill-leaf text-on-color lg:mt-0.5 lg:size-6" />
                 <span>
                   <span className="lg:hidden">{t.short}</span>
                   <span className="hidden lg:inline">{t.full}</span>
@@ -99,19 +109,22 @@ export function Offer() {
             </div>
           </div>
 
-          <div className="order-2 mt-3 text-center lg:mt-8">
+          <div className="order-2 mt-2 text-center lg:mt-8">
             <span className="inline-block -rotate-3 rounded-full bg-cherry px-4 py-1 font-display text-sm font-extrabold uppercase text-on-color shadow-[0_4px_0_0_var(--cherry-deep)]">
               {discountPercent()}% de desconto hoje
             </span>
-            <p className="mt-2 font-display text-xl font-bold text-muted-foreground lg:mt-4">
-              De <s className="text-cherry">{formatBRL(OFFER.originalPriceCents)}</s>
-            </p>
-            <p className="font-display text-lg font-bold text-ink">por apenas</p>
-            <p className="text-toy text-7xl leading-none md:text-8xl">{formatBRL(OFFER.priceCents)}</p>
-            <p className="mt-1 font-display text-lg font-bold text-ink lg:mt-2">à vista</p>
+            {/* "De R$ 67,00" e "por apenas" na mesma linha no celular/tablet; empilhados no desktop (como no original). */}
+            <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 lg:mt-4 lg:block">
+              <p className="font-display text-base font-bold text-muted-foreground lg:text-xl">
+                De <s className="text-cherry">{formatBRL(OFFER.originalPriceCents)}</s>
+              </p>
+              <p className="font-display text-base font-bold text-ink md:text-lg">por apenas</p>
+            </div>
+            <p className="mt-1 text-toy text-5xl leading-none max-lg:whitespace-nowrap md:text-6xl lg:mt-0 lg:text-8xl">{formatBRL(OFFER.priceCents)}</p>
+            <p className="mt-1 font-display text-base font-bold text-ink lg:mt-2 lg:text-lg">à vista</p>
           </div>
 
-          <PurchaseBlock className="order-3 mt-3 flex flex-col items-center gap-2 lg:mt-8 lg:gap-4" />
+          <PurchaseBlock className="order-4 mt-3 flex flex-col items-center gap-2 lg:mt-8 lg:gap-4" />
           <PurchaseBlock className="order-6 mt-4 flex flex-col items-center gap-2 lg:hidden" />
         </div>
       </div>
