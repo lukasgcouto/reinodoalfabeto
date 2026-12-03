@@ -10,7 +10,6 @@ export function ProductMockup() {
         width={900}
         height={729}
         fetchPriority="high"
-        decoding="async"
       />
     </div>
   );

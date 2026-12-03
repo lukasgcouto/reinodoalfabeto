@@ -7,8 +7,8 @@ import { ActivityCarousel } from "./ActivityCarousel";
 const levels = [
   { label: "Letras", tone: "bg-sun text-ink shadow-[0_6px_0_0_var(--sun-deep)]" },
   { label: "Sons", tone: "bg-cherry text-on-color shadow-[0_6px_0_0_var(--cherry-deep)]" },
-  { label: "Sílabas", tone: "bg-leaf text-on-color shadow-[0_6px_0_0_var(--leaf-deep)]" },
-  { label: "Palavras", tone: "bg-sky-deep text-on-color shadow-[0_6px_0_0_var(--royal)]" },
+  { label: "Sílabas", tone: "bg-[oklch(0.54_0.2_145)] text-on-color shadow-[0_6px_0_0_var(--leaf-deep)]" },
+  { label: "Palavras", tone: "bg-[oklch(0.555_0.15_240)] text-on-color shadow-[0_6px_0_0_var(--royal)]" },
   { label: "Frases", tone: "bg-royal text-on-color shadow-[0_6px_0_0_var(--royal-deep)]" },
 ];
 
@@ -50,7 +50,7 @@ export function Solution() {
             className={`flex w-[30%] flex-col items-center justify-end rounded-2xl px-2 pb-3 pt-4 font-display font-extrabold sm:w-36 ${l.tone}`}
             style={{ minHeight: `${4.5 + i * 1.1}rem` }}
           >
-            <span className="text-xs uppercase opacity-80">Nível {i + 1}</span>
+            <span className="text-xs uppercase">Nível {i + 1}</span>
             <span className="text-xl md:text-2xl">{l.label}</span>
           </li>
         ))}

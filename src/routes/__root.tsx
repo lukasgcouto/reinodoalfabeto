@@ -128,18 +128,27 @@ function RootShell({ children }: { children: ReactNode }) {
           // @ts-expect-error onLoad string attribute for non-blocking font stylesheet
           onLoad="this.media='all'"
         />
-        {/* Google Tag Manager - GTM-NWCKP2PH (snippet oficial assíncrono) */}
+        {/* Google Tag Manager - GTM-NWCKP2PH (carregado após interação ou load) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-            `,
+            __html: `window.dataLayer = window.dataLayer || [];
+(function () {
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NWCKP2PH';
+    document.head.appendChild(s);
+  }
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (e) {
+    window.addEventListener(e, load, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () { setTimeout(load, 1500); });
+})();`,
           }}
-        />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NWCKP2PH"
         />
       </head>
       <body>
