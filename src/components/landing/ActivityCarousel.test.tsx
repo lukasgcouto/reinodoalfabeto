@@ -6,7 +6,7 @@ const carousel = vi.hoisted(() => ({
   hook: vi.fn(),
   api: {
     selectedScrollSnap: vi.fn(() => 0),
-    scrollSnapList: vi.fn(() => [0, 0.3, 0.6, 1]),
+    scrollSnapList: vi.fn(() => [0, 0.25, 0.5, 0.75, 1]),
     canScrollPrev: vi.fn(() => false),
     canScrollNext: vi.fn(() => true),
     scrollPrev: vi.fn(),
@@ -18,7 +18,15 @@ const carousel = vi.hoisted(() => ({
 }));
 
 vi.mock("embla-carousel-react", () => ({ default: carousel.hook }));
-vi.mock("./media", () => ({ media: { ligue: "ligue.png", silabas: "silabas.png", recorte: "recorte.png", vogais: "vogais.png" } }));
+vi.mock("./media", () => ({
+  media: {
+    letraInicial: "letra-inicial.webp",
+    recorteCole: "recorte-cole.webp",
+    silabas: "silabas.webp",
+    nomeFiguras: "nome-figuras.webp",
+    ordenarFrases: "ordenar-frases.webp",
+  },
+}));
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -47,6 +55,12 @@ describe("manual activity navigation", () => {
   it("uses a faster manual transition while keeping every page centered", () => {
     render(<ActivityCarousel />);
     expect(carousel.hook).toHaveBeenCalledWith(expect.objectContaining({ duration: 16, align: "center", containScroll: false }), undefined);
+  });
+
+  it("shows the five activity pages with their own images", () => {
+    render(<ActivityCarousel />);
+    expect(screen.getAllByRole("img")).toHaveLength(5);
+    expect(screen.getAllByRole("button", { name: /^Ver página/ })).toHaveLength(5);
   });
 
   it("moves only when the user requests the next activity or a page", () => {
