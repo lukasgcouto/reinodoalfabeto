@@ -5,10 +5,11 @@ import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/com
 import { media } from "./media";
 
 const activities = [
-  { src: media.ligue, alt: "Atividade ligue cada desenho à palavra correspondente" },
-  { src: media.silabas, alt: "Atividade complete as palavras com as sílabas" },
-  { src: media.recorte, alt: "Atividade recorte e cole as palavras dos meios de transporte" },
-  { src: media.vogais, alt: "Atividade complete os nomes dos animais com as vogais" },
+  { src: media.letraInicial, alt: "Atividade escreva a letra inicial dos meios de transporte" },
+  { src: media.recorteCole, alt: "Atividade recorte e cole as palavras nos lugares corretos" },
+  { src: media.silabas, alt: "Atividade complete as palavras com as sílabas que faltam" },
+  { src: media.nomeFiguras, alt: "Atividade escreva o nome das figuras: régua, relógio, rádio e ralador" },
+  { src: media.ordenarFrases, alt: "Atividade organize as palavras e reescreva as frases na ordem correta" },
 ];
 
 export function ActivityCarousel() {
@@ -62,7 +63,7 @@ export function ActivityCarousel() {
           {activities.map((image, index) => (
             <CarouselItem key={image.src} className="basis-[86%] pl-4 sm:basis-[58%] md:basis-[38%] md:pl-6" aria-label={`${index + 1} de ${activities.length}`}>
               <figure className="mx-auto w-full">
-                <img src={image.src} alt={image.alt} width={1050} height={1500} loading="lazy" decoding="async" draggable={false}
+                <img src={image.src} alt={image.alt} width={1060} height={1500} loading="lazy" decoding="async" draggable={false}
                   className="mx-auto aspect-[7/10] w-full select-none object-contain" />
               </figure>
             </CarouselItem>
