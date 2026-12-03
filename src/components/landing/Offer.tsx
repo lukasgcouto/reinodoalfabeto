@@ -5,13 +5,14 @@ import { CloudShape, Hills } from "./Decor";
 import { media } from "./media";
 
 // "short" = versão curta usada só em celular/tablet (abaixo de lg); "full" = texto original (desktop).
+// hideOnMobile = item some no celular/tablet porque o TrustLine abaixo do botão já diz a mesma coisa.
 const items = [
   { short: `+${OFFER.activityCount} atividades de alfabetização`, full: `+${OFFER.activityCount} atividades de alfabetização cuidadosamente selecionadas` },
   { short: "Níveis do zero à leitura de frases", full: "Organização por níveis de evolução, do zero até a leitura de palavras e frases" },
   { short: "Design limpo e convidativo", full: "Design limpo, de alta qualidade estética e convidativo" },
   { short: "Imprima quantas vezes quiser", full: "Pronto para imprimir: use em casa ou na sala de aula, quantas vezes quiser" },
   { short: "Acesso vitalício", full: "Acesso vitalício: o material é seu para sempre" },
-  { short: "Acesso imediato por e-mail e WhatsApp", full: "Acesso imediato, enviado para o seu e-mail e WhatsApp" },
+  { short: "Acesso imediato por e-mail e WhatsApp", full: "Acesso imediato, enviado para o seu e-mail e WhatsApp", hideOnMobile: true },
 ];
 
 const bonusShort = ["Como conduzir os 15 minutos diários sem brigas.", "Reforça sons e sílabas no dia a dia."];
@@ -23,7 +24,8 @@ function PurchaseBlock({ className }: { className: string }) {
         <span className="lg:hidden">Garantir meu acesso</span>
         <span className="hidden lg:inline">Garantir meu acesso por {formatBRL(OFFER.priceCents)}</span>
       </CtaButton>
-      <TrustLine className="text-xs lg:text-sm" />
+      {/* AJUSTE: fonte maior (text-sm) e mais respiro entre as linhas de confiança no mobile */}
+      <TrustLine className="gap-y-2 text-sm" />
     </div>
   );
 }
@@ -64,7 +66,10 @@ export function Offer() {
 
           <ul className="order-3 mt-3 space-y-2.5 md:space-y-3 lg:mt-6">
             {items.map((t) => (
-              <li key={t.full} className="flex gap-2 text-base text-ink max-lg:leading-snug md:text-lg lg:gap-3">
+              <li
+                key={t.full}
+                className={`flex gap-2 text-base text-ink max-lg:leading-snug md:text-lg lg:gap-3 ${t.hideOnMobile ? "max-lg:hidden" : ""}`}
+              >
                 <CheckCircle2 className="mt-px size-5 shrink-0 fill-leaf text-on-color lg:mt-0.5 lg:size-6" />
                 <span>
                   <span className="lg:hidden">{t.short}</span>
@@ -109,12 +114,13 @@ export function Offer() {
             </div>
           </div>
 
-          <div className="order-2 mt-2 text-center lg:mt-8">
+          {/* AJUSTE: mt-2 → mt-5 (selo não encosta mais no box do título; a rotação precisa de folga) */}
+          <div className="order-2 mt-5 text-center lg:mt-8">
             <span className="inline-block -rotate-3 rounded-full bg-cherry px-4 py-1 font-display text-sm font-extrabold uppercase text-on-color shadow-[0_4px_0_0_var(--cherry-deep)]">
               {discountPercent()}% de desconto hoje
             </span>
-            {/* "De R$ 67,00" e "por apenas" na mesma linha no celular/tablet; empilhados no desktop (como no original). */}
-            <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2 lg:mt-4 lg:block">
+            {/* AJUSTE: mt-2 → mt-4 no mobile (respiro entre o selo e "De R$ 67,00") */}
+            <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-2 lg:mt-4 lg:block">
               <p className="font-display text-base font-bold text-muted-foreground lg:text-xl">
                 De <s className="text-cherry">{formatBRL(OFFER.originalPriceCents)}</s>
               </p>
@@ -124,8 +130,9 @@ export function Offer() {
             <p className="mt-1 font-display text-base font-bold text-ink lg:mt-2 lg:text-lg">à vista</p>
           </div>
 
-          <PurchaseBlock className="order-4 mt-3 flex flex-col items-center gap-2 lg:mt-8 lg:gap-4" />
-          <PurchaseBlock className="order-6 mt-4 flex flex-col items-center gap-2 lg:hidden" />
+          {/* AJUSTE: mt-3 → mt-6 no mobile (mais respiro antes do CTA) */}
+          <PurchaseBlock className="order-4 mt-6 flex flex-col items-center gap-3 lg:mt-8 lg:gap-4" />
+          <PurchaseBlock className="order-6 mt-4 flex flex-col items-center gap-3 lg:hidden" />
         </div>
       </div>
       <Hills className="absolute bottom-0 left-0 h-12 w-full md:h-16" />
