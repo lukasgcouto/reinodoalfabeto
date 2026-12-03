@@ -36,7 +36,7 @@ export function Hero() {
 
         <div className="ref-action">
           <div className="ref-action-controls">
-          <CtaButton destination="offer" className="w-full sm:w-auto">Quero destravar a leitura agora</CtaButton>
+          <CtaButton destination="offer" shortLabel="Quero destravar a leitura" className="w-full sm:w-auto">Quero destravar a leitura agora</CtaButton>
           <ul className="ref-benefits">
             {benefits.map(({ icon: Icon, label }) => (
               <li key={label}><Icon aria-hidden /><span>{label}</span></li>

@@ -110,7 +110,11 @@ export function Solution() {
           <span className="text-cherry">muito mais prazerosa</span>, para a criança e para você.
         </p>
         <div className="mt-8 flex justify-center">
-          <CtaButton destination="offer" />
+          <CtaButton
+            destination="offer"
+            shortLabel="Quero destravar a leitura"
+            className="px-4 text-[1.05rem] sm:px-8 sm:text-xl [&_svg]:size-5 sm:[&_svg]:size-6"
+          />
         </div>
       </div>
     </section>
