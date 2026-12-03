@@ -80,14 +80,18 @@ export function Offer() {
           </ul>
 
           <div className="order-5 mt-4 border-y-4 border-dashed border-sun py-4 lg:mt-8 lg:py-6">
-            <h3 className="flex items-center justify-center gap-2 text-center text-2xl font-extrabold leading-tight text-royal-deep">
-              <Gift className="size-7 shrink-0 text-cherry" />
-              Presentes Exclusivos Garantidos Hoje (Grátis)
+            {/* AJUSTE: título curto no mobile (1 linha, ícone ao lado); texto completo no desktop */}
+            <h3 className="flex items-center justify-center gap-2 text-center text-xl font-extrabold leading-tight text-royal-deep md:text-2xl">
+              <Gift className="size-6 shrink-0 text-cherry md:size-7" />
+              <span>
+                <span className="lg:hidden">Presentes grátis só hoje</span>
+                <span className="hidden lg:inline">Presentes Exclusivos Garantidos Hoje (Grátis)</span>
+              </span>
             </h3>
             <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-2 lg:gap-6">
               {OFFER.bonuses.map((bonus, i) => (
                 <article key={bonus.title} className="flex min-w-0 items-center gap-3 text-left lg:block lg:text-center">
-                  <div className="aspect-[440/619] w-20 shrink-0 md:w-24 lg:mx-auto lg:mb-4 lg:w-44">
+                  <div className="aspect-[440/619] w-24 shrink-0 md:w-28 lg:mx-auto lg:mb-4 lg:w-44">
                     <img
                       src={bonus.image}
                       alt={bonus.imageAlt}
@@ -100,8 +104,8 @@ export function Offer() {
                   </div>
                   <div className="min-w-0">
                     <p className="font-display font-extrabold text-cherry">Bônus {i + 1}</p>
-                    <h4 className="mt-1 text-xl font-extrabold leading-tight text-royal-deep">{bonus.title}</h4>
-                    <p className="mt-1 leading-relaxed text-ink lg:mt-3">
+                    <h4 className="mt-1 text-lg font-extrabold leading-tight text-royal-deep lg:text-xl">{bonus.title}</h4>
+                    <p className="mt-1 leading-snug text-ink lg:mt-3 lg:leading-relaxed">
                       <span className="lg:hidden">{bonusShort[i]}</span>
                       <span className="hidden lg:inline">{bonus.description}</span>
                     </p>
@@ -130,8 +134,8 @@ export function Offer() {
             <p className="mt-1 font-display text-base font-bold text-ink lg:mt-2 lg:text-lg">à vista</p>
           </div>
 
-          {/* AJUSTE: mt-3 → mt-6 no mobile (mais respiro antes do CTA) */}
-          <PurchaseBlock className="order-4 mt-6 flex flex-col items-center gap-3 lg:mt-8 lg:gap-4" />
+          {/* AJUSTE: mt-5 no mobile (respiro antes do CTA, proporcional ao espaçamento da lista) */}
+          <PurchaseBlock className="order-4 mt-5 flex flex-col items-center gap-3 lg:mt-8 lg:gap-4" />
           <PurchaseBlock className="order-6 mt-4 flex flex-col items-center gap-3 lg:hidden" />
         </div>
       </div>
