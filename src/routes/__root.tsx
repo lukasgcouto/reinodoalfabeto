@@ -100,6 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Fontes da marca (títulos Baloo 2, corpo Nunito). Link normal: o truque media="print" + onLoad
+      // em string é descartado pelo React no SSR, e a folha ficava presa em "print" (só aparecia no PDF).
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap",
+      },
       { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://facebook.net" },
     ],
@@ -115,19 +121,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
-        {/* Google Fonts carregadas de forma não-bloqueante */}
-        <link
-          rel="preload"
-          as="style"
-          href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
-          media="print"
-          // @ts-expect-error onLoad string attribute for non-blocking font stylesheet
-          onLoad="this.media='all'"
-        />
         {/* Google Tag Manager - GTM-NWCKP2PH (carregado após interação ou load) */}
         <script
           dangerouslySetInnerHTML={{
