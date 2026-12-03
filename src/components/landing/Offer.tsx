@@ -57,15 +57,15 @@ export function Offer() {
         <div id="oferta" className="mt-8 flex scroll-mt-2 flex-col rounded-[2.5rem] border-[6px] border-royal bg-card p-3 shadow-toy md:p-6 lg:block lg:scroll-mt-[108px] lg:p-10">
           <div className="order-1 flex items-center gap-2 rounded-2xl bg-muted p-2.5 lg:gap-3 lg:p-4">
             <BookOpen className="size-5 shrink-0 text-royal lg:size-8" />
-            <p className="font-display text-sm font-extrabold text-royal-deep md:text-lg lg:text-xl">
+            <p className="font-display text-base font-extrabold text-royal-deep max-lg:leading-snug md:text-xl">
               Material Completo Digital em PDF: Alfabetização Sem Segredo
             </p>
           </div>
 
-          <ul className="order-3 mt-3 space-y-1.5 lg:mt-6 lg:space-y-3">
+          <ul className="order-3 mt-3 space-y-2.5 md:space-y-3 lg:mt-6">
             {items.map((t) => (
-              <li key={t.full} className="flex gap-2 text-sm text-ink md:text-base lg:gap-3 lg:text-lg">
-                <CheckCircle2 className="size-5 shrink-0 fill-leaf text-on-color lg:mt-0.5 lg:size-6" />
+              <li key={t.full} className="flex gap-2 text-base text-ink max-lg:leading-snug md:text-lg lg:gap-3">
+                <CheckCircle2 className="mt-px size-5 shrink-0 fill-leaf text-on-color lg:mt-0.5 lg:size-6" />
                 <span>
                   <span className="lg:hidden">{t.short}</span>
                   <span className="hidden lg:inline">{t.full}</span>
