@@ -56,7 +56,7 @@ export function Offer() {
           material (1) → preço (2) → lista (3) → botão (4) → bônus (5) → botão (6).
           Desktop (>= lg): o cartão volta a ser "block" e vale a ordem original do JSX.
         */}
-        <div id="oferta" className="mt-8 flex scroll-mt-2 flex-col rounded-[2.5rem] border-[6px] border-royal bg-card p-3 shadow-toy md:p-6 lg:block lg:scroll-mt-[108px] lg:p-10">
+        <div id="oferta" className="mt-8 flex scroll-mt-2 flex-col rounded-[2.5rem] border-[6px] border-royal bg-card px-3 py-8 shadow-toy md:px-6 md:py-10 lg:block lg:scroll-mt-[108px] lg:px-10 lg:py-14">
           <div className="order-1 flex items-center gap-2 rounded-2xl bg-muted p-2.5 lg:gap-3 lg:p-4">
             <BookOpen className="size-5 shrink-0 text-royal lg:size-8" />
             <p className="font-display text-base font-extrabold text-royal-deep max-lg:leading-snug md:text-xl">
