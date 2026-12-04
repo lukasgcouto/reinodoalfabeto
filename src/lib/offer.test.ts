@@ -21,7 +21,7 @@ describe("offer", () => {
     expect(OFFER.guaranteeDays).toBe(7);
   });
   it("sends purchase CTAs to the real payment page", () => {
-    expect(OFFER.checkoutUrl).toBe("https://payfast.greenn.com.br/9nqv793");
+    expect(OFFER.checkoutUrl).toBe("https://payfast.greenn.com.br/207658?b_id_1=weea7v3&b_offer_1=zTzsjz");
   });
   it("organizes the method in five levels", () => {
     expect(OFFER.levelCount).toBe(5);
