@@ -15,7 +15,7 @@ const items = [
   { short: "Acesso imediato por e-mail e WhatsApp", full: "Acesso imediato, enviado para o seu e-mail e WhatsApp", hideOnMobile: true },
 ];
 
-const bonusShort = ["Como conduzir os 15 minutos diários sem brigas.", "Reforça sons e sílabas no dia a dia."];
+const bonusShort = ["Como conduzir os 15 minutos diários sem brigas.", "Facilita o reconhecimento das letras no dia a dia."];
 
 function PurchaseBlock({ className }: { className: string }) {
   return (
