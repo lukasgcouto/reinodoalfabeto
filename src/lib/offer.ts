@@ -20,7 +20,7 @@ export const OFFER = {
       imageHeight: 619,
     },
     {
-      title: "Fichas de Leitura Rápida e Alfabeto de Parede",
+      title: "Alfabeto de Parede",
       description: "Material complementar para reforçar os sons e sílabas no dia a dia da casa.",
       originalPriceCents: 3700,
       priceCents: 0,
