@@ -47,7 +47,8 @@ export function Offer() {
             className="mx-auto h-auto w-36 drop-shadow-lg md:w-48"
           />
           <h2 className="mt-4 scroll-mt-4 text-3xl font-extrabold leading-tight text-royal-deep md:mt-6 md:text-5xl">
-            Tudo o que você recebe hoje
+            Tudo o que você 
+            recebe hoje
           </h2>
         </div>
 
