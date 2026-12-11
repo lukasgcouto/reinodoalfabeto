@@ -6,7 +6,7 @@ import { media } from "./media";
 
 const activities = [
   { src: media.letraInicial, alt: "Atividade escreva a letra inicial dos meios de transporte" },
-  { src: media.recorteCole, alt: "Atividade recorte e cole as palavras nos lugares corretos" },
+  { src: media.recorteCole, alt: "Atividade ligue cada animal aos seus respectivos nomes" },
   { src: media.silabas, alt: "Atividade complete as palavras com as sílabas que faltam" },
   { src: media.nomeFiguras, alt: "Atividade escreva o nome das figuras: régua, relógio, rádio e ralador" },
   { src: media.ordenarFrases, alt: "Atividade organize as palavras e reescreva as frases na ordem correta" },
