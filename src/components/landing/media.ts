@@ -17,7 +17,7 @@ export const media = {
   maeFilha: maeFilhaImg,
   selo: seloImg,
   letraInicial,
-  recorteCole: ligueAnimais.url,
+  recorteCole: ligueAnimais,
   silabas,
   nomeFiguras,
   ordenarFrases,
