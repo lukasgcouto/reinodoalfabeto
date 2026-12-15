@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { Pause, Play, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef, type PointerEvent } from "react";
+import { Star } from "lucide-react";
 
 const testimonials = [
   { name: "Camila R.", role: "Mãe do Davi, 5 anos", quote: "Eu já tinha baixado um pacote com mil folhas da internet, mas era tudo bagunçado e meu filho odiava. Com esse material limpo e dividido por níveis, ele mesmo pede para fazer a folhinha do dia." },
@@ -11,21 +10,39 @@ const testimonials = [
 ];
 
 export function Testimonials() {
-  const [paused, setPaused] = useState(false);
-  const [held, setHeld] = useState(false);
+  const drag = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
+
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const container = event.currentTarget;
+    drag.current = { pointerId: event.pointerId, startX: event.clientX, scrollLeft: container.scrollLeft };
+    container.dataset['dragging'] = "true";
+    container.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
+
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const current = drag.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    event.currentTarget.scrollLeft = current.scrollLeft + current.startX - event.clientX;
+  };
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.pointerId !== event.pointerId) return;
+    drag.current = null;
+    delete event.currentTarget.dataset['dragging'];
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
   return (
     <section className="mt-16" aria-labelledby="testimonials-title">
       <h2 id="testimonials-title" className="text-center text-3xl font-extrabold text-royal-deep md:text-4xl">Quem já aplicou, aprovou</h2>
       <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-ink">Veja o que dizem mães e professoras que trocaram atividades soltas pelo nosso método:</p>
-      <div className="mt-4 flex justify-center">
-        <Button variant="ghost" size="icon" onClick={() => setPaused(!paused)} aria-label={paused ? "Reproduzir depoimentos" : "Pausar depoimentos"} title={paused ? "Reproduzir depoimentos" : "Pausar depoimentos"}>
-          {paused ? <Play /> : <Pause />}
-        </Button>
-      </div>
-      <div className="testimonials-window mt-4" data-paused={paused || held} onPointerDown={() => setHeld(true)} onPointerUp={() => setHeld(false)} onPointerCancel={() => setHeld(false)} onPointerLeave={() => setHeld(false)}>
+      <div className="testimonials-window mt-4" role="region" aria-label="Depoimentos" tabIndex={0}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
+        onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <div className="testimonials-track">
-          {[0, 1].map((copy) => (
-            <div className="testimonials-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
               {testimonials.map((item) => (
                 <figure key={item.name} className="testimonial-card flex flex-col rounded-lg border-2 border-border bg-card p-6 shadow-card">
                   <div className="flex gap-1" role="img" aria-label="5 de 5 estrelas">
@@ -38,8 +55,6 @@ export function Testimonials() {
                   </figcaption>
                 </figure>
               ))}
-            </div>
-          ))}
         </div>
       </div>
     </section>
