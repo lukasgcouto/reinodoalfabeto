@@ -13,3 +13,5 @@
 - [x] Corrigir preço "de" para R$ 67,00 e desconto para 60% em toda a página
 - [x] Adicionar e-mail de suporte e direitos autorais no rodapé
 - [x] Primeira dobra desktop (≥1024px) em grid de duas colunas, mobile intacto
+
+- [x] Facilitar a seleção dos textos de cada depoimento no editor visual e verificar preservação do carrossel

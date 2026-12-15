@@ -39,3 +39,5 @@ use the editor.
 - The first screen (`Hero.tsx` + `HeroPromoBar`) faithfully reproduces the user's reference composition; its styles are scoped under `.ref-hero`/`.hero-promo` in `src/styles.css` so other sections stay unchanged.
 - Keep the Hero description as one SSR-rendered paragraph; responsive `display: contents` and grid placement preserve its positions without duplicate accessible content or viewport-dependent rendering.
 - Render the decorative garden as an aria-hidden vector inside the existing Hero ground bounds, using scoped token colors; this keeps landscape refinements independent of product and content layout.
+
+- Keep testimonial quotes, names and roles as literal text in individual JSX cards so the visual editor can target each text independently; do not generate their copy from mapped records.

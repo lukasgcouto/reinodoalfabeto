@@ -29,6 +29,22 @@ function setup() {
 }
 
 describe("manual testimonial scrolling", () => {
+  it("leaves a text click uncaptured until the visitor actually drags", () => {
+    const container = setup();
+    const quote = container.querySelector("blockquote");
+    if (!quote) throw new Error("Missing quote");
+    const down = new Event("pointerdown", { bubbles: true, cancelable: true });
+    Object.defineProperties(down, {
+      pointerId: { value: 1 }, pointerType: { value: "mouse" },
+      button: { value: 0 }, clientX: { value: 300 },
+    });
+    fireEvent(quote, down);
+    pointer(container, "pointermove", "mouse", 298);
+    expect(down.defaultPrevented).toBe(false);
+    expect(container.setPointerCapture).not.toHaveBeenCalled();
+    expect(container.scrollLeft).toBe(0);
+  });
+
   it("does not change the scroll position without visitor input", () => {
     vi.useFakeTimers();
     const container = setup();
