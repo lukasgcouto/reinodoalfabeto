@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Offer facts (price, activity count, guarantee, checkout link) live only in `src/lib/offer.ts`; landing components read from it so one edit updates every section and button.
 - Landing page sections live in `src/components/landing/`, composed by `src/routes/index.tsx`; styling uses the toy-box tokens/utilities in `src/styles.css`.
-- Testimonials render one original set in a native horizontal snap scroller with mouse pointer dragging and touch scrolling; no autoplay or duplicate groups, so visitors control reading at every viewport size.
+- Testimonials render one original set in a native start-aligned horizontal snap scroller with mouse dragging, touch scrolling, a next-card peek and scroll-synced pagination dots; no autoplay or duplicate groups, so visitors control reading at every viewport size.
 - Activity previews use the shared Embla carousel without autoplay plugins; scoped gallery styles preserve the rest of the page.
 - Pre-offer CTAs explicitly use the shared button's offer destination and the sticky bar links to #oferta; purchase CTAs retain the centralized checkout URL so changing it cannot redirect discovery buttons externally.
 

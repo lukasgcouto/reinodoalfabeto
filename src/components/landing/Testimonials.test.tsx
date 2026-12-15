@@ -1,8 +1,14 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Testimonials } from "./Testimonials";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
+beforeEach(() => {
+  vi.stubGlobal("ResizeObserver", class {
+    observe() {}
+    disconnect() {}
+  });
+});
 
 function pointer(target: HTMLElement, type: string, pointerType: string, clientX: number) {
   const event = new Event(type, { bubbles: true, cancelable: true });
@@ -50,5 +56,28 @@ describe("manual testimonial scrolling", () => {
     pointer(container, "pointermove", "touch", 120);
     expect(container.setPointerCapture).not.toHaveBeenCalled();
     expect(container.scrollLeft).toBe(40);
+  });
+
+  it("updates the active indicator to the card nearest the left edge after scrolling", () => {
+    const container = setup();
+    vi.spyOn(container, "getBoundingClientRect").mockReturnValue({ left: 16 } as DOMRect);
+    container.querySelectorAll("figure").forEach((card, index) => {
+      vi.spyOn(card, "getBoundingClientRect").mockReturnValue({ left: 16 + (index - 2) * 300 } as DOMRect);
+    });
+    fireEvent.scroll(container);
+    expect(screen.getByRole("button", { name: "Ver depoimento 3" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Ver depoimento 1" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("scrolls to the selected indicator's card at the left edge", () => {
+    const container = setup();
+    container.scrollTo = vi.fn();
+    container.scrollLeft = 20;
+    vi.spyOn(container, "getBoundingClientRect").mockReturnValue({ left: 16 } as DOMRect);
+    const card = container.querySelectorAll("figure")[3];
+    if (!card) throw new Error("Missing testimonial");
+    vi.spyOn(card, "getBoundingClientRect").mockReturnValue({ left: 916 } as DOMRect);
+    fireEvent.click(screen.getByRole("button", { name: "Ver depoimento 4" }));
+    expect(container.scrollTo).toHaveBeenCalledWith({ left: 920 });
   });
 });

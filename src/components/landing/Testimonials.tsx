@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Star } from "lucide-react";
 
 const testimonials = [
@@ -10,7 +10,38 @@ const testimonials = [
 ];
 
 export function Testimonials() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const drag = useRef<{ pointerId: number; startX: number; scrollLeft: number } | null>(null);
+
+  const syncActive = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    const left = container.getBoundingClientRect().left;
+    let closest = 0;
+    let distance = Infinity;
+    container.querySelectorAll<HTMLElement>(".testimonial-card").forEach((card, index) => {
+      const next = Math.abs(card.getBoundingClientRect().left - left);
+      if (next < distance) { closest = index; distance = next; }
+    });
+    setActive(closest);
+  };
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    syncActive();
+    const observer = new ResizeObserver(syncActive);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (index: number) => {
+    const container = containerRef.current;
+    const card = container?.querySelectorAll<HTMLElement>(".testimonial-card")[index];
+    if (!container || !card) return;
+    container.scrollTo({ left: container.scrollLeft + card.getBoundingClientRect().left - container.getBoundingClientRect().left });
+  };
 
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -39,7 +70,7 @@ export function Testimonials() {
     <section className="mt-16" aria-labelledby="testimonials-title">
       <h2 id="testimonials-title" className="text-center text-3xl font-extrabold text-royal-deep md:text-4xl">Quem já aplicou, aprovou</h2>
       <p className="mx-auto mt-4 max-w-2xl text-center text-lg leading-relaxed text-ink">Veja o que dizem mães e professoras que trocaram atividades soltas pelo nosso método:</p>
-      <div className="testimonials-window mt-4" role="region" aria-label="Depoimentos" tabIndex={0}
+      <div ref={containerRef} className="testimonials-window mt-4" role="region" aria-label="Depoimentos" tabIndex={0} onScroll={syncActive}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
         onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <div className="testimonials-track">
@@ -56,6 +87,14 @@ export function Testimonials() {
                 </figure>
               ))}
         </div>
+      </div>
+      <div className="flex justify-center gap-1" role="group" aria-label="Paginação dos depoimentos">
+        {testimonials.map((item, index) => (
+          <button key={item.name} type="button" className="flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-royal"
+            aria-label={`Ver depoimento ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)}>
+            <span className={`size-2 rounded-full ${active === index ? "bg-royal" : "bg-royal/30"}`} aria-hidden="true" />
+          </button>
+        ))}
       </div>
     </section>
   );

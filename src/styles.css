@@ -415,6 +415,7 @@
 
 
 .testimonials-window {
+  --testimonial-width: 84cqw;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -433,16 +434,19 @@
 .testimonials-track {
   display: flex;
   width: max-content;
-  gap: 24px;
-  padding-right: 24px;
+  gap: 16px;
+  padding-right: calc(100cqw - var(--testimonial-width));
 }
 .testimonial-card {
-  width: 85vw;
+  width: var(--testimonial-width);
   flex: 0 0 auto;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
 }
 @media (min-width: 768px) {
-  .testimonial-card { width: calc((100cqw - 48px) / 3); }
+  .testimonials-window { --testimonial-width: 46cqw; }
+}
+@media (min-width: 1024px) {
+  .testimonials-window { --testimonial-width: 30cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .testimonials-window { scroll-behavior: auto; }
