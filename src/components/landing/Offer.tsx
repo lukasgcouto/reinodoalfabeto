@@ -7,7 +7,7 @@ import { media } from "./media";
 // "short" = versão curta usada só em celular/tablet (abaixo de lg); "full" = texto original (desktop).
 // hideOnMobile = item some no celular/tablet porque o TrustLine abaixo do botão já diz a mesma coisa.
 const items = [
-  { short: `+${OFFER.activityCount} atividades de alfabetização`, full: `+${OFFER.activityCount} atividades de alfabetização cuidadosamente selecionadas` },
+  { short: `+${OFFER.activityCount.toLocaleString("pt-BR")} atividades de alfabetização`, full: `+${OFFER.activityCount.toLocaleString("pt-BR")} atividades de alfabetização cuidadosamente selecionadas` },
   { short: "Níveis do zero à leitura de frases", full: "Organização por níveis de evolução, do zero até a leitura de palavras e frases" },
   { short: "Design limpo e convidativo", full: "Design limpo, de alta qualidade estética e convidativo" },
   { short: "Imprima quantas vezes quiser", full: "Pronto para imprimir: use em casa ou na sala de aula, quantas vezes quiser" },
@@ -124,7 +124,7 @@ export function Offer() {
             <span className="inline-block -rotate-3 rounded-full bg-cherry px-4 py-1 font-display text-sm font-extrabold uppercase text-on-color shadow-[0_4px_0_0_var(--cherry-deep)]">
               {discountPercent()}% de desconto hoje
             </span>
-            {/* AJUSTE: mt-2 → mt-4 no mobile (respiro entre o selo e "De R$ 67,00") */}
+            {/* AJUSTE: mt-2 → mt-4 no mobile (respiro entre o selo e o preço anterior) */}
             <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-2 lg:mt-4 lg:block">
               <p className="font-display text-base font-bold text-muted-foreground lg:text-xl">
                 De <s className="text-cherry">{formatBRL(OFFER.originalPriceCents)}</s>

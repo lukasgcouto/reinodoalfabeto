@@ -45,7 +45,7 @@ export function Hero() {
           </div>
           <p className="ref-description">
             {"O "}<strong>Alfabetização Sem Segredo</strong>
-            {` é um método estruturado em PDF com mais de ${OFFER.activityCount} atividades progressivas e ilustrações de alta qualidade. Você imprime, senta com a criança e aplica sem improviso, sem telas e sem estresse.`}
+            {` é um método estruturado em PDF com mais de ${OFFER.activityCount.toLocaleString("pt-BR")} atividades progressivas e organizadas por níveis. Você imprime, senta com a criança e aplica sem improviso, sem telas e sem estresse.`}
           </p>
         </div>
       </div>

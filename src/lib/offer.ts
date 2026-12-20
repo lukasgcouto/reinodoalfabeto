@@ -2,9 +2,9 @@
 export const OFFER = {
   productName: "Alfabetização Sem Segredo",
   brand: "Reino do Alfabeto",
-  activityCount: 200,
-  priceCents: 2700,
-  originalPriceCents: 6700,
+  activityCount: 1000,
+  priceCents: 4990,
+  originalPriceCents: 12700,
   guaranteeDays: 7,
   minutesPerDay: 15,
   levelCount: 5,

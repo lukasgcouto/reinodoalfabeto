@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Alfabetização Sem Segredo | Reino do Alfabeto" },
-      { name: "description", content: "200 atividades de alfabetização prontas para imprimir." },
+      { name: "description", content: "1.000 atividades de alfabetização prontas para imprimir." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

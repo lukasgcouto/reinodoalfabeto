@@ -21,7 +21,7 @@ export function StickyCta() {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="leading-tight text-on-color">
-          <p className="font-display text-xl font-extrabold text-sun">+{OFFER.activityCount} Atividades</p>
+          <p className="font-display text-xl font-extrabold text-sun">+{OFFER.activityCount.toLocaleString("pt-BR")} Atividades</p>
           <p className="text-xs">em {OFFER.levelCount} Níveis</p>
         </div>
         <Button asChild variant="cta" className="h-auto min-w-0 flex-1 px-3 py-2 text-sm tracking-normal">

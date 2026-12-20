@@ -10,8 +10,8 @@ import { Story } from "@/components/landing/Story";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { OFFER, formatBRL } from "@/lib/offer";
 
-const title = `Alfabetização Sem Segredo: ${OFFER.activityCount} atividades para imprimir | Reino do Alfabeto`;
-const description = `${OFFER.activityCount} atividades de alfabetização organizadas por níveis, prontas para imprimir. ${OFFER.minutesPerDay} minutos por dia, sem telas. Por ${formatBRL(OFFER.priceCents)} com ${OFFER.guaranteeDays} dias de garantia.`;
+const title = `Alfabetização Sem Segredo: +${OFFER.activityCount.toLocaleString("pt-BR")} atividades para imprimir | Reino do Alfabeto`;
+const description = `${OFFER.activityCount.toLocaleString("pt-BR")} atividades de alfabetização organizadas por níveis, prontas para imprimir. ${OFFER.minutesPerDay} minutos por dia, sem telas. Por ${formatBRL(OFFER.priceCents)} com ${OFFER.guaranteeDays} dias de garantia.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({

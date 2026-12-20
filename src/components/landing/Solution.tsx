@@ -13,7 +13,7 @@ const levels = [
 ];
 
 const problems = [
-  "Páginas em preto e branco, com desenhos simples e ilustrações de baixa qualidade, que tornam as atividades pouco atrativas.",
+  "Atividades repetitivas e sem critério pedagógico, que não respeitam o ritmo de aprendizado da criança",
   "Atividades jogadas sem ordem lógica, que deixam a mãe perdida",
   "Visual confuso, que faz a criança desistir antes de começar",
 ];
@@ -37,7 +37,7 @@ export function Solution() {
       <SectionTitle kicker="Conheça" title={<>Alfabetização Sem Segredo</>} />
       <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-ink">
         Um material completo em PDF com mais de{"\u00a0"}
-        <strong>{OFFER.activityCount} atividades</strong> de alfabetização
+        <strong>{OFFER.activityCount.toLocaleString("pt-BR")} atividades</strong> de alfabetização
         selecionadas, organizadas em níveis de evolução. A criança sai do zero e avança, degrau por degrau, até a
         leitura de palavras e frases.
       </p>

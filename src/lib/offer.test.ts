@@ -2,20 +2,20 @@ import { describe, expect, it } from "vitest";
 import { OFFER, centsPerActivity, discountPercent, formatBRL } from "./offer";
 
 describe("offer", () => {
-  it("sells for R$ 27,00", () => {
-    expect(formatBRL(OFFER.priceCents)).toBe("R$ 27,00");
+  it("sells for R$ 49,90", () => {
+    expect(formatBRL(OFFER.priceCents)).toBe("R$ 49,90");
   });
-  it("anchors against R$ 67,00", () => {
-    expect(formatBRL(OFFER.originalPriceCents)).toBe("R$ 67,00");
+  it("anchors against R$ 127,00", () => {
+    expect(formatBRL(OFFER.originalPriceCents)).toBe("R$ 127,00");
   });
-  it("shows 60% off against the original price", () => {
-    expect(discountPercent()).toBe(60);
+  it("shows 61% off against the original price", () => {
+    expect(discountPercent()).toBe(61);
   });
-  it("includes 200 activities", () => {
-    expect(OFFER.activityCount).toBe(200);
+  it("includes 1,000 activities", () => {
+    expect(OFFER.activityCount).toBe(1000);
   });
-  it("costs less than 14 cents per activity", () => {
-    expect(centsPerActivity()).toBeLessThan(14);
+  it("costs 5 cents per activity", () => {
+    expect(centsPerActivity()).toBe(5);
   });
   it("has a 7-day guarantee", () => {
     expect(OFFER.guaranteeDays).toBe(7);

@@ -40,8 +40,8 @@ export function Closing() {
             descoberta. E o melhor momento para começar não é “quando der tempo”. <strong>É agora.</strong>
           </p>
           <p>
-            Por <strong>{formatBRL(OFFER.priceCents)}</strong>, menos do que um lanche, você leva um caminho
-            completo de alfabetização, com {OFFER.activityCount} atividades, acesso imediato, acesso vitalício e{" "}
+            Por <strong>{formatBRL(OFFER.priceCents)}</strong>, menos do que um passeio no shopping, você leva um caminho
+            completo de alfabetização, com mais de {OFFER.activityCount.toLocaleString("pt-BR")} atividades, acesso imediato, acesso vitalício e{" "}
             {OFFER.guaranteeDays} dias de garantia.
           </p>
           <p className="font-display text-2xl font-extrabold text-royal-deep md:text-3xl">

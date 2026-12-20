@@ -75,7 +75,7 @@ export function Testimonials() {
             <div className="flex gap-1" role="img" aria-label="5 de 5 estrelas">
               {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-5 fill-sun text-sun-deep" aria-hidden="true" />)}
             </div>
-            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">“Eu já tinha baixado um pacote com mil folhas da internet, mas era tudo bagunçado e meu filho odiava. Com esse material limpo e dividido por níveis, ele mesmo pede para fazer a folhinha do dia.”</blockquote>
+            <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">“Eu já tinha baixado várias atividades soltas da internet, mas era tudo bagunçado e sem sequência, e meu filho odiava. Com esse material dividido por níveis, ele mesmo pede para fazer a folhinha do dia.”</blockquote>
             <figcaption className="mt-5 border-t border-border pt-4">
               <p className="font-display text-lg font-extrabold text-royal-deep">Camila R.</p>
               <p className="text-sm font-semibold text-muted-foreground">Mãe do Davi, 5 anos</p>
