@@ -31,7 +31,7 @@ export const OFFER = {
     },
   ],
   ageRange: "4 a 8 anos",
-  checkoutUrl: "https://payfast.greenn.com.br/redirect/843914",
+  checkoutUrl: "https://payfast.greenn.com.br/207658/offer/nVSpgT?ch_id=146101&b_id_1=210626&b_offer_1=750Agq&b_id_2=212722&b_offer_2=bgVUmN&ob=YIBdiirupuBn",
 } as const;
 
 export function formatBRL(cents: number): string {
