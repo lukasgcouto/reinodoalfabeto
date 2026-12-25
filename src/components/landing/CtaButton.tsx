@@ -1,6 +1,7 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, Lock, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OFFER, formatBRL } from "@/lib/offer";
+import { OFFER, formatBRL, withUtmParams } from "@/lib/offer";
 import { cn } from "@/lib/utils";
 
 export function CtaButton({
@@ -19,9 +20,15 @@ export function CtaButton({
 }) {
   const label =
     children ?? (destination === "offer" ? "Quero destravar a leitura agora" : `Garantir meu acesso por ${formatBRL(OFFER.priceCents)}`);
+  const [checkoutHref, setCheckoutHref] = useState<string>(OFFER.checkoutUrl);
+
+  useEffect(() => {
+    setCheckoutHref(withUtmParams(OFFER.checkoutUrl, window.location.search));
+  }, []);
+
   return (
     <Button asChild variant="cta" size="xl" className={cn("max-w-full min-w-0 tracking-normal", pulse && "animate-pulse-cta", className)}>
-      <a href={destination === "offer" ? "#oferta" : OFFER.checkoutUrl}>
+      <a href={destination === "offer" ? "#oferta" : checkoutHref}>
         <span className="min-w-0 whitespace-normal text-center">
           {shortLabel ? (
             <>

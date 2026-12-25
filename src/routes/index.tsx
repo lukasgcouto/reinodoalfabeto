@@ -56,7 +56,7 @@ function Index() {
           </a>
         </p>
         <p className="mt-3 text-xs text-on-color/60">
-          © 2026 Reino do Alfabeto. Todos os direitos reservados.
+          © 2027 Reino do Alfabeto. Todos os direitos reservados.
         </p>
       </footer>
     </main>

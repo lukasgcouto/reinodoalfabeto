@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CtaButton } from "./CtaButton";
 import { Hero } from "./Hero";
@@ -9,16 +9,19 @@ vi.mock("@/lib/offer", async (importOriginal) => {
   return { ...original, OFFER: { ...original.OFFER, checkoutUrl: "https://checkout.example.com/pay" } };
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState({}, "", "/");
+});
 
 describe("offer navigation independently of the checkout URL", () => {
   it("routes intermediate CTAs to the local offer", () => {
     render(<CtaButton destination="offer" />);
     expect(screen.getByRole("link").getAttribute("href")).toBe("#oferta");
   });
-  it("routes the hero CTA to the local offer", () => {
+  it("routes the hero CTA to checkout", () => {
     render(<Hero />);
-    expect(screen.getByRole("link").getAttribute("href")).toBe("#oferta");
+    expect(screen.getByRole("link").getAttribute("href")).toBe("https://checkout.example.com/pay");
   });
   it("routes the sticky CTA to the local offer, not checkout", () => {
     render(<StickyCta />);
@@ -27,5 +30,15 @@ describe("offer navigation independently of the checkout URL", () => {
   it("preserves the external checkout destination for purchase CTAs", () => {
     render(<CtaButton />);
     expect(screen.getByRole("link").getAttribute("href")).toBe("https://checkout.example.com/pay");
+  });
+  it("forwards UTM parameters from the current URL to checkout", async () => {
+    window.history.replaceState({}, "", "/?utm_source=instagram&utm_campaign=alcance&foo=bar");
+    render(<CtaButton />);
+    await waitFor(() => {
+      expect(screen.getByRole("link")).toHaveAttribute(
+        "href",
+        "https://checkout.example.com/pay?utm_source=instagram&utm_campaign=alcance",
+      );
+    });
   });
 });
