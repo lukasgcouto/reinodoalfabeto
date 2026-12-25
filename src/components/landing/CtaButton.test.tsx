@@ -2,7 +2,10 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CtaButton } from "./CtaButton";
 import { Hero } from "./Hero";
+import { Solution } from "./Solution";
 import { StickyCta } from "./StickyCta";
+
+vi.mock("./ActivityCarousel", () => ({ ActivityCarousel: () => null }));
 
 vi.mock("@/lib/offer", async (importOriginal) => {
   const original = await importOriginal<typeof import("@/lib/offer")>();
@@ -19,9 +22,13 @@ describe("offer navigation independently of the checkout URL", () => {
     render(<CtaButton destination="offer" />);
     expect(screen.getByRole("link").getAttribute("href")).toBe("#oferta");
   });
-  it("routes the hero CTA to checkout", () => {
+  it("routes the hero CTA to the local offer", () => {
     render(<Hero />);
-    expect(screen.getByRole("link").getAttribute("href")).toBe("https://checkout.example.com/pay");
+    expect(screen.getByRole("link").getAttribute("href")).toBe("#oferta");
+  });
+  it("routes the solution CTA to the local offer", () => {
+    render(<Solution />);
+    expect(screen.getByRole("link").getAttribute("href")).toBe("#oferta");
   });
   it("routes the sticky CTA to the local offer, not checkout", () => {
     render(<StickyCta />);

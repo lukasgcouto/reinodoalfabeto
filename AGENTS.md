@@ -34,7 +34,7 @@ use the editor.
 - Landing page sections live in `src/components/landing/`, composed by `src/routes/index.tsx`; styling uses the toy-box tokens/utilities in `src/styles.css`.
 - Testimonials render one original set in a native start-aligned horizontal snap scroller with mouse dragging, touch scrolling, a next-card peek and scroll-synced pagination dots; no autoplay or duplicate groups, so visitors control reading at every viewport size.
 - Activity previews use the shared Embla carousel without autoplay plugins; scoped gallery styles preserve the rest of the page.
-- Conversion CTAs use the shared centralized checkout URL and forward the current visit's UTM parameters; the offer card keeps its #oferta anchor, while the dormant StickyCta retains its local #oferta link.
+- Hero and Solution CTAs use the local #oferta anchor with smooth scrolling; the two Offer purchase buttons and Closing use the shared centralized checkout URL and forward the current visit's UTM parameters, while the dormant StickyCta retains its local #oferta link.
 
 - The first screen (`Hero.tsx` + `HeroPromoBar`) faithfully reproduces the user's reference composition; its styles are scoped under `.ref-hero`/`.hero-promo` in `src/styles.css` so other sections stay unchanged.
 - Keep the Hero description as one SSR-rendered paragraph; responsive `display: contents` and grid placement preserve its positions without duplicate accessible content or viewport-dependent rendering.

@@ -111,7 +111,7 @@ export function Solution() {
         </p>
         <div className="mt-8 flex justify-center">
           <CtaButton
-            destination="checkout"
+            destination="offer"
             shortLabel="Quero destravar a leitura"
             className="px-4 text-[1.05rem] sm:px-8 sm:text-xl [&_svg]:size-5 sm:[&_svg]:size-6"
           />
