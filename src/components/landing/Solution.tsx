@@ -60,6 +60,10 @@ export function Solution() {
         imprimir e aplicar.
       </p>
 
+      <div className="mx-auto max-w-6xl">
+        <ActivityCarousel />
+      </div>
+
       <div className="mx-auto mt-20 max-w-6xl">
         <SectionTitle title="Por que ele é diferente das apostilas que você já viu?" className="max-w-4xl" />
         <p className="mt-4 text-center text-lg text-ink">
@@ -101,8 +105,6 @@ export function Solution() {
             </ul>
           </div>
         </div>
-
-        <ActivityCarousel />
 
         <p className="mx-auto mt-12 max-w-2xl text-center text-xl font-bold leading-relaxed text-ink">
           O resultado é uma alfabetização <span className="text-leaf-deep">mais rápida</span>,{" "}
